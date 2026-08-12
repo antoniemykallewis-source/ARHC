@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>American River Healthcare | Social Media Audit | Antonie Lewis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper:#FAFAF7; --ink:#14161B; --navy:#1B2B4B; --navy-deep:#101E38;
+    --sub:#5A5E66; --line:#D8D9D3; --bar-weak:#C9CBC4;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+    --ease-in:cubic-bezier(0.7,0,0.84,0);
+    --ease-soft:cubic-bezier(0.33,1,0.68,1);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:'Archivo',-apple-system,sans-serif;
+    background:var(--paper); color:var(--ink);
+    overflow:hidden; -webkit-font-smoothing:antialiased;
+  }
+  .deck { position:relative; width:100vw; height:100dvh; perspective:1600px; }
+
+  /* ============ SLIDES + TRANSITIONS ============ */
+  .slide {
+    position:absolute; inset:0; display:flex; flex-direction:column;
+    justify-content:center;
+    padding:clamp(22px,4.4vh,52px) clamp(22px,5.5vw,88px) clamp(80px,11vh,108px);
+    background:var(--paper); overflow-y:auto;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transform:scale(.982);
+    transition:opacity .42s var(--ease-in), transform .5s var(--ease-in), visibility 0s .5s;
+    z-index:1;
+  }
+  .slide.active {
+    opacity:1; visibility:visible; pointer-events:auto; transform:none; z-index:2;
+    transition:opacity .5s var(--ease), transform .8s var(--ease), visibility 0s 0s;
+  }
+  .slide.back { transform:scale(1.02); }
+  .slide.dark { background:var(--navy-deep); color:var(--paper); }
+
+  /* ambient depth on dark slides */
+  .slide.dark::before {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(120% 80% at 18% 10%, rgba(120,150,215,.16), transparent 62%),
+               radial-gradient(90% 70% at 92% 88%, rgba(80,110,180,.13), transparent 60%);
+  }
+  .slide.dark.active::before { animation:drift 22s ease-in-out infinite alternate; }
+  @keyframes drift {
+    0%   { transform:translate3d(0,0,0) scale(1); }
+    100% { transform:translate3d(2.5%,-2%,0) scale(1.08); }
+  }
+  /* vignette for depth */
+  .slide.dark::after {
+    content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(130% 100% at 50% 45%, transparent 52%, rgba(0,0,0,.34));
+  }
+  .slide > * { position:relative; z-index:1; }
+
+  .slide.dark .insight { color:rgba(250,250,247,0.82); }
+  .slide.dark .meta { color:rgba(250,250,247,0.5); }
+  .slide.dark .rule { background:rgba(250,250,247,0.5); }
+  .slide.dark .accent { color:#9FB4DE; }
+  .slide.dark .lab { color:#9FB4DE; }
+  .slide.dark .body { color:rgba(250,250,247,0.72); }
+  .slide.dark .body b { color:var(--paper); }
+
+  /* ============ GRAIN ============ */
+  .grain {
+    position:fixed; inset:-120%; pointer-events:none; z-index:70; opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grainShift 1.1s steps(4) infinite;
+  }
+  @keyframes grainShift {
+    0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}
+    50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}
+    100%{transform:translate(0,0)}
+  }
+
+  /* ============ HEADER ============ */
+  .meta {
+    font-size:clamp(11px,1.25vw,15px); font-weight:800; color:var(--sub);
+    text-transform:uppercase; letter-spacing:.1em; margin-bottom:clamp(9px,1.5vh,16px);
+    flex-shrink:0;
+  }
+  h2.title {
+    font-weight:900; text-transform:uppercase; letter-spacing:-0.04em;
+    line-height:0.9; font-size:clamp(38px,7.6vw,108px); flex-shrink:0;
+  }
+  h2.title.two { font-size:clamp(32px,6.2vw,88px); }
+  .rule { height:4px; background:var(--ink); border:0; width:88px;
+          margin:clamp(11px,1.9vh,20px) 0 clamp(11px,1.9vh,20px); flex-shrink:0; transform-origin:left; }
+  .insight {
+    font-size:clamp(15px,1.95vw,25px); font-weight:600; line-height:1.35;
+    color:var(--ink); max-width:44ch; flex-shrink:0;
+  }
+  .accent { color:var(--navy); }
+  .stage { margin-top:clamp(16px,3vh,34px); width:100%; flex-shrink:0; }
+
+  /* ============ MOTION PRIMITIVES ============ */
+  .line { display:block; overflow:hidden; padding-bottom:0.09em; margin-bottom:-0.09em; }
+  .line-inner { display:inline-block; transform:translateY(112%) skewY(3.5deg); transform-origin:left top; }
+  .slide.active .line-inner { animation:lineUp .95s var(--ease) both; }
+  @keyframes lineUp { to { transform:translateY(0) skewY(0); } }
+
+  .fu { opacity:0; }
+  .slide.active .fu { animation:fadeUp .78s var(--ease) both; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+
+  .slide.active .rule.fu { animation:ruleGrow .9s var(--ease) both; }
+  @keyframes ruleGrow { from{opacity:0;transform:scaleX(0)} to{opacity:1;transform:scaleX(1)} }
+
+  .d1{animation-delay:.08s!important}.d2{animation-delay:.18s!important}.d3{animation-delay:.30s!important}
+  .d4{animation-delay:.42s!important}.d5{animation-delay:.54s!important}.d6{animation-delay:.66s!important}
+
+  /* ============ HEAD TO HEAD ============ */
+  .h2h { display:grid; grid-template-columns:auto auto auto; gap:clamp(20px,5vw,70px);
+         align-items:start; justify-content:start; }
+  @media (max-width:720px){ .h2h{grid-template-columns:1fr;gap:20px} }
+  .h2h .big { font-weight:900; font-size:clamp(58px,12vw,168px); letter-spacing:-0.045em;
+              line-height:.85; font-variant-numeric:tabular-nums; display:block; }
+  .slide.active .h2h .win .big { animation:punchIn 1.05s var(--ease) both .40s; }
+  .slide.active .h2h .lose .big { animation:punchIn .8s var(--ease) both .52s; }
+  @keyframes punchIn {
+    0%{opacity:0;transform:translateY(26px) scale(.9)}
+    60%{opacity:1}
+    100%{opacity:1;transform:none}
+  }
+  .h2h .lab { font-weight:800; text-transform:uppercase; font-size:clamp(11px,1.35vw,16px);
+              letter-spacing:.04em; margin-top:12px; line-height:1.3; max-width:19ch; }
+  .h2h .win .big, .h2h .win .lab { color:var(--navy); }
+  .h2h .lose .big, .h2h .lose .lab { color:#A4A69F; }
+  .h2h .vs { font-weight:900; font-size:clamp(15px,1.7vw,22px); color:var(--sub);
+             text-transform:uppercase; letter-spacing:.06em; padding-top:clamp(20px,4vw,54px); }
+
+  /* ============ BARS ============ */
+  .brow { display:grid; grid-template-columns:clamp(150px,20vw,270px) 1fr; gap:14px;
+          align-items:center; margin-bottom:clamp(5px,1vh,10px); }
+  .blab { font-size:clamp(11px,1.25vw,15px); font-weight:700; line-height:1.2; text-align:right;
+          opacity:0; }
+  .slide.active .blab { animation:fadeUp .5s var(--ease) both; }
+  .btrack { height:clamp(17px,2.5vh,28px); }
+  .bfill { height:100%; background:var(--bar-weak); width:0; display:flex; align-items:center;
+           justify-content:flex-end; padding-right:9px; color:var(--ink); font-weight:800;
+           font-size:clamp(11px,1.25vw,15px); font-variant-numeric:tabular-nums;
+           transition:width 1.05s var(--ease); white-space:nowrap; }
+  .bfill.on { background:var(--navy); color:var(--paper); }
+  .slide.active .bfill { width:var(--w); }
+  /* stagger the race */
+  .brow:nth-child(1) .bfill{transition-delay:.34s} .brow:nth-child(1) .blab{animation-delay:.30s}
+  .brow:nth-child(2) .bfill{transition-delay:.44s} .brow:nth-child(2) .blab{animation-delay:.40s}
+  .brow:nth-child(3) .bfill{transition-delay:.54s} .brow:nth-child(3) .blab{animation-delay:.50s}
+  .brow:nth-child(4) .bfill{transition-delay:.64s} .brow:nth-child(4) .blab{animation-delay:.60s}
+  .brow:nth-child(5) .bfill{transition-delay:.74s} .brow:nth-child(5) .blab{animation-delay:.70s}
+  .brow:nth-child(6) .bfill{transition-delay:.84s} .brow:nth-child(6) .blab{animation-delay:.80s}
+  .brow:nth-child(7) .bfill{transition-delay:.94s} .brow:nth-child(7) .blab{animation-delay:.90s}
+  .legend { display:flex; gap:clamp(16px,2.5vw,32px); margin-top:clamp(11px,1.9vh,18px); flex-wrap:wrap; }
+  .legend span { display:flex; align-items:center; gap:8px; font-size:clamp(11px,1.2vw,14px); font-weight:700; }
+  .sw { width:15px; height:15px; flex-shrink:0; }
+  .sw.on { background:var(--navy); } .sw.off { background:var(--bar-weak); }
+
+  /* ============ CARDS ============ */
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(11px,1.7vw,20px); }
+  @media (max-width:900px){ .cards{grid-template-columns:1fr} }
+  .card { border:2px solid var(--ink); padding:clamp(14px,1.9vw,24px); display:flex; flex-direction:column;
+          position:relative; transition:transform .5s var(--ease), box-shadow .5s var(--ease); }
+  .card:hover { transform:translateY(-6px); box-shadow:0 18px 40px -18px rgba(20,22,27,.45); }
+  .card.navy { background:var(--navy); border-color:var(--navy); color:var(--paper); }
+  .card.navy:hover { box-shadow:0 18px 44px -16px rgba(0,0,0,.6); }
+  .card.navy .c-body { color:rgba(250,250,247,0.8); }
+  .card.navy .c-tag { color:rgba(250,250,247,0.58); }
+  .c-num { font-weight:900; font-size:clamp(20px,2.7vw,34px); line-height:1; letter-spacing:-0.03em; }
+  .c-head { font-weight:800; text-transform:uppercase; font-size:clamp(13px,1.5vw,17.5px);
+            margin-top:9px; line-height:1.18; }
+  .c-body { font-size:clamp(12.5px,1.35vw,15.5px); font-weight:500; color:var(--sub);
+            margin-top:9px; line-height:1.42; }
+  .c-tag { font-size:clamp(10px,1.05vw,12px); font-weight:800; color:var(--navy); margin-top:auto;
+           padding-top:12px; text-transform:uppercase; letter-spacing:.05em; }
+
+  /* ============ FOUND / FIX ============ */
+  .ff { display:grid; grid-template-columns:1fr 1fr; gap:clamp(18px,3.4vw,54px); }
+  @media (max-width:860px){ .ff{grid-template-columns:1fr;gap:18px} }
+  .lab { font-weight:900; text-transform:uppercase; font-size:clamp(11px,1.2vw,14px);
+         letter-spacing:.07em; color:var(--navy); margin-bottom:9px; }
+  .body { font-size:clamp(14px,1.6vw,20px); font-weight:500; line-height:1.42; color:var(--sub); }
+  .body b { color:var(--ink); font-weight:700; }
+  .rows { list-style:none; }
+  .rows li { padding:clamp(7px,1.3vh,13px) 0; border-bottom:1px solid var(--line);
+             font-size:clamp(14px,1.6vw,20px); font-weight:500; line-height:1.38; color:var(--sub);
+             opacity:0; }
+  .slide.dark .rows li { border-color:rgba(250,250,247,0.2); }
+  .slide.active .rows li { animation:rowIn .7s var(--ease) both; }
+  @keyframes rowIn { from{opacity:0;transform:translateX(-16px)} to{opacity:1;transform:none} }
+  .rows li:nth-child(1){animation-delay:.56s}.rows li:nth-child(2){animation-delay:.66s}
+  .rows li:nth-child(3){animation-delay:.76s}.rows li:nth-child(4){animation-delay:.86s}
+  .rows li:last-child { border-bottom:0; }
+  .rows b { color:var(--ink); font-weight:700; }
+  .slide.dark .rows b { color:var(--paper); }
+
+  /* ============ CALLOUT ============ */
+  .callout { background:var(--navy); color:var(--paper); padding:clamp(11px,1.7vw,18px) clamp(14px,2vw,22px);
+             font-weight:700; font-size:clamp(13px,1.5vw,18px); line-height:1.35;
+             margin-bottom:clamp(12px,2.2vh,20px); position:relative; overflow:hidden; }
+  .callout b { font-weight:900; }
+  .callout::after {
+    content:''; position:absolute; top:0; left:-60%; width:45%; height:100%;
+    background:linear-gradient(100deg, transparent, rgba(255,255,255,.16), transparent);
+    transform:skewX(-18deg);
+  }
+  .slide.active .callout::after { animation:sheen 1.5s var(--ease-soft) .85s both; }
+  @keyframes sheen { from{left:-60%} to{left:130%} }
+
+  /* ============ MEDIA ============ */
+  .split { display:grid; grid-template-columns:1fr auto; gap:clamp(20px,4vw,64px); align-items:center; }
+  @media (max-width:860px){ .split{grid-template-columns:1fr; justify-items:start} }
+  .frame { border:2px solid var(--ink); background:#000; aspect-ratio:9/16;
+           height:clamp(300px,52vh,520px); width:auto;
+           box-shadow:0 30px 70px -30px rgba(0,0,0,.75); }
+  .slide.dark .frame { border-color:rgba(250,250,247,0.45); }
+  .frame iframe { width:100%; height:100%; border:0; display:block; }
+  .cap { font-size:clamp(11px,1.2vw,13.5px); font-weight:600; margin-top:9px; color:var(--sub); }
+  .slide.dark .cap { color:rgba(250,250,247,0.6); }
+
+  /* ============ NAV + CHROME ============ */
+  .nav { position:fixed; bottom:0; left:0; right:0; z-index:65; display:flex;
+         justify-content:space-between; align-items:center;
+         padding:14px clamp(22px,5.5vw,88px); pointer-events:none; }
+  .nav button { pointer-events:auto; font-family:inherit; font-weight:800; font-size:14px;
+                text-transform:uppercase; letter-spacing:.04em; background:var(--ink);
+                color:var(--paper); border:0; padding:12px 22px; cursor:pointer;
+                transition:transform .35s var(--ease), opacity .3s ease; opacity:.34; }
+  .nav:hover button, .nav button:focus-visible { opacity:1; }
+  .nav button:hover { transform:translateY(-3px); }
+  .nav button:active { transform:scale(.95); }
+  .nav button:focus-visible { outline:3px solid var(--navy); outline-offset:2px; }
+  .nav .count { font-weight:800; font-size:13px; color:var(--sub); letter-spacing:.06em;
+                font-variant-numeric:tabular-nums; opacity:.5; transition:opacity .3s ease; }
+  .nav:hover .count { opacity:1; }
+  .slide-dark-chrome .nav .count { color:rgba(250,250,247,.75); }
+  .slide-dark-chrome .nav button { background:var(--paper); color:var(--ink); }
+
+  /* progress: segmented ticks */
+  .prog { position:fixed; top:0; left:0; right:0; height:3px; z-index:75; display:flex; gap:2px;
+          padding:0 2px; }
+  .prog i { flex:1; background:rgba(20,22,27,.13); transform-origin:left;
+            transition:background .5s var(--ease), transform .5s var(--ease); }
+  .slide-dark-chrome .prog i { background:rgba(250,250,247,.16); }
+  .prog i.on { background:var(--navy); }
+  .slide-dark-chrome .prog i.on { background:#9FB4DE; }
+  .prog i.cur { transform:scaleY(2.1); }
+
+  @media (prefers-reduced-motion:reduce){
+    .line-inner,.fu,.rule,.rows li,.blab,.h2h .big{animation:none!important;opacity:1!important;transform:none!important}
+    .slide,.bfill,.prog i{transition:none!important}
+    .grain,.slide.dark.active::before,.callout::after{animation:none!important}
+    .callout::after{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="grain"></div>
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide dark">
+    <div class="meta">Antonie Lewis &middot; Vessel Archive &middot; August 2026</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">Social</span></span>
+      <span class="line"><span class="line-inner" style="animation-delay:.1s">Media</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.2s">Audit</span></span>
+    </h2>
+    <hr class="rule fu d4">
+    <p class="insight fu d5">I went through Facebook, Instagram and LinkedIn for all six divisions. Here's what's working, what isn't, and what I'd make first.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide">
+    <div class="meta">The finding &middot; @americanriverhealthcare</div>
+    <h2 class="title two">
+      <span class="line"><span class="line-inner">Same event.</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">Same week.</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="h2h">
+        <div class="win fu d4">
+          <div class="big"><span data-count="796" data-dur="1500" data-delay="420">0</span></div>
+          <div class="lab">Phone video of your team</div>
+        </div>
+        <div class="vs fu d5">vs</div>
+        <div class="lose fu d5">
+          <div class="big"><span data-count="58" data-dur="520" data-delay="540">0</span></div>
+          <div class="lab">The designed graphic</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide">
+    <div class="meta">The finding &middot; every reel on your flagship account</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner accent">Real faces win.</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage fu d4">
+      <div class="brow"><div class="blab">Coffee cart, team on camera</div><div class="btrack"><div class="bfill on" style="--w:100%">796</div></div></div>
+      <div class="brow"><div class="blab">Community event</div><div class="btrack"><div class="bfill on" style="--w:94.8%">755</div></div></div>
+      <div class="brow"><div class="blab">Isaac Miller, Pharmacy</div><div class="btrack"><div class="bfill on" style="--w:72.4%">576</div></div></div>
+      <div class="brow"><div class="blab">Medical Billers Day</div><div class="btrack"><div class="bfill" style="--w:31.9%">254</div></div></div>
+      <div class="brow"><div class="blab">Nurses Week 2026</div><div class="btrack"><div class="bfill" style="--w:18.8%">150</div></div></div>
+      <div class="brow"><div class="blab">Nurses Light Up The Sky</div><div class="btrack"><div class="bfill" style="--w:10.2%">81</div></div></div>
+      <div class="brow"><div class="blab">Employee Appreciation</div><div class="btrack"><div class="bfill" style="--w:7.3%">58</div></div></div>
+      <div class="legend">
+        <span><i class="sw on"></i> Real people on camera</span>
+        <span><i class="sw off"></i> Designed graphic</span>
+      </div>
+      <p class="body fu d6" style="margin-top:clamp(12px,2.2vh,20px)">Your three best posts have a person in them. Your worst seven are all beautifully designed. <b>The content isn't the problem. The format is.</b></p>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide dark">
+    <div class="meta">Assignment &middot; item 1</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">3 things</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">you do well</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="cards">
+        <div class="card navy fu d4">
+          <div class="c-num">01</div>
+          <div class="c-head">You already know what works</div>
+          <div class="c-body">Your three best posts all have a real person in them. You already found the answer. It's sitting in your analytics right now.</div>
+        </div>
+        <div class="card navy fu d5">
+          <div class="c-num">02</div>
+          <div class="c-head">You have proof you aren't using</div>
+          <div class="c-body">You have 41 Yelp reviews. Visiting Angels has 19. That's real trust you earned, and almost nobody ever sees it.</div>
+        </div>
+        <div class="card navy fu d6">
+          <div class="c-num">03</div>
+          <div class="c-head">You show up. Every week.</div>
+          <div class="c-body">341 posts across six divisions, and they all look like the same company. Most places your size go quiet for months at a time. You never do. That habit is the part you can't buy.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <div class="meta">Assignment &middot; item 2 &middot; opportunity 1 of 3</div>
+    <h2 class="title two">
+      <span class="line"><span class="line-inner">341 posts.</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">325 followers.</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="ff">
+        <div class="fu d4">
+          <div class="lab">What I found</div>
+          <p class="body">Six Instagram accounts. <b>69, 62, 61, 59, 40 and 34</b> followers. That's about one follower for every post you've ever made.</p>
+        </div>
+        <div class="fu d5">
+          <div class="lab">How I'd fix it</div>
+          <ul class="rows">
+            <li><b>One flagship account per channel.</b></li>
+            <li><b>Divisions come along as collaborators.</b> You already did this once, on the Isaac Miller post.</li>
+            <li><b>Nobody loses their page.</b></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <div class="meta">Assignment &middot; item 2 &middot; opportunity 2 of 3</div>
+    <h2 class="title two">
+      <span class="line"><span class="line-inner">Facebook says</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">"not yet rated."</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="ff">
+        <div class="fu d4">
+          <div class="lab">What I found</div>
+          <p class="body"><b>Zero reviews</b> on Facebook. You have <b>41 on Yelp.</b> When a family gets handed three agency names, they look up all three before they call one. Your proof isn't where they're looking.</p>
+        </div>
+        <div class="fu d5">
+          <div class="lab">How I'd fix it</div>
+          <ul class="rows">
+            <li><b>Ask for the review at discharge,</b> while the family still feels it.</li>
+            <li><b>Patient stories need a signed HIPAA form,</b> not a photo release. Two different documents.</li>
+            <li><b>Get the testimonials out of Stories</b> and onto the grid, where people can find them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <div class="meta">Assignment &middot; item 2 &middot; opportunity 3 of 3</div>
+    <h2 class="title two">
+      <span class="line"><span class="line-inner">LinkedIn is your</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">biggest audience.</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="ff">
+        <div class="fu d4">
+          <div class="lab">What I found</div>
+          <p class="body"><b>179 followers.</b> More than Instagram and Facebook. Last week it got hydration tips. This is where hospital staff are, and hospitals send you about <b>70% of your patients.</b></p>
+        </div>
+        <div class="fu d5">
+          <div class="lab">How I'd fix it</div>
+          <ul class="rows">
+            <li><b>Talk to hospitals here.</b> Not patients.</li>
+            <li><b>Post your wins.</b> Advanced Care at Home. Fewer readmissions. Shorter stays. That's what they get judged on.</li>
+            <li><b>Get the other 220 staff connected.</b> It's free.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide dark">
+    <div class="meta">Assignment &middot; item 3</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">3 hooks</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">that will work</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="callout fu d4">Instagram now ranks on <b>sends.</b> Nobody picks a home care agency alone. It's three siblings on a group text. These are built to get forwarded.</div>
+      <div class="cards">
+        <div class="card navy fu d5">
+          <div class="c-num">01</div>
+          <div class="c-head">"If you live in Sacramento and your parent can't live alone anymore, watch this."</div>
+          <div class="c-body">Not built to go viral. Built to find the families in Sacramento who need you right now.</div>
+          <div class="c-tag">All divisions &middot; local</div>
+        </div>
+        <div class="card navy fu d5" style="animation-delay:.5s">
+          <div class="c-num">02</div>
+          <div class="c-head">"Some people get better on hospice."</div>
+          <div class="c-body">It's true. And it's the opposite of what every family is scared of.</div>
+          <div class="c-tag">Hospice &middot; ACAH</div>
+        </div>
+        <div class="card navy fu d6">
+          <div class="c-num">03</div>
+          <div class="c-head">"Nobody quits caregiving because of the patients."</div>
+          <div class="c-body">Families trust it. Caregivers send it to each other. Same fifteen seconds.</div>
+          <div class="c-tag">All divisions &middot; Recruiting</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <div class="meta">Assignment &middot; item 4</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">3 ideas for</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">TikTok</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="callout fu d4">Shoot once, post twice. <b>Every idea here runs on TikTok and Instagram Reels from the same footage.</b> You're not paying for two content programs.</div>
+      <div class="cards">
+        <div class="card fu d5">
+          <div class="c-num">01</div>
+          <div class="c-head">"Meet The Nurse"</div>
+          <div class="c-body">Your people on camera. Who they are, why they do this. It recruits caregivers, and it shows a family exactly who's about to walk into their mom's house.</div>
+          <div class="c-tag">Your #3 post already did this</div>
+        </div>
+        <div class="card navy fu d5" style="animation-delay:.5s">
+          <div class="c-num">02</div>
+          <div class="c-head">"The Infusion Chair"</div>
+          <div class="c-body">One camera in the suite. One patient, one question. They're sitting there for hours anyway. It shows what makes your center different instead of describing it on a chart.</div>
+          <div class="c-tag">Infusion Services</div>
+        </div>
+        <div class="card fu d6">
+          <div class="c-num">03</div>
+          <div class="c-head">"What's In The Bag"</div>
+          <div class="c-body">A nurse dumps out their bag and explains what everything does. No patients on camera means no paperwork. <b>This one goes up in week one.</b></div>
+          <div class="c-tag">Ships first</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <div class="meta">Assignment &middot; item 5</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">3 ideas for</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">YouTube</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="callout fu d4">Different job. TikTok is how people find you. <b>YouTube is where they decide, and it keeps showing up in Google for years.</b></div>
+      <div class="cards">
+        <div class="card navy fu d5">
+          <div class="c-num">01</div>
+          <div class="c-head">"The 48 Hours"</div>
+          <div class="c-body">One family, from the hospital to their first day home. Not a testimonial, more of a short documentary. This becomes the thing a discharge planner sends a family who's scared.</div>
+          <div class="c-tag">Flagship film</div>
+        </div>
+        <div class="card fu d5" style="animation-delay:.5s">
+          <div class="c-num">02</div>
+          <div class="c-head">"Sacramento Care Costs, Explained"</div>
+          <div class="c-body">What Medicare covers and what it doesn't. It's what everyone searches for and almost nobody answers straight. Whoever does owns it.</div>
+          <div class="c-tag">Search engine</div>
+        </div>
+        <div class="card navy fu d6">
+          <div class="c-num">03</div>
+          <div class="c-head">"Rounds With Phillip"</div>
+          <div class="c-body">Your founder is a nurse. Seven years in ortho and the ER. Almost every other owner in this market is a businessperson. Nobody can copy that.</div>
+          <div class="c-tag">Trust asset</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide dark">
+    <div class="meta">Assignment &middot; item 6</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">My work</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="split">
+        <div>
+          <p class="insight fu d4">Most people freeze up on camera. My whole job is making sure they don't.</p>
+          <p class="body fu d5" style="margin-top:16px">It's vertical because that's where your families actually are. The <b>AIMS Sports Recovery</b> work in here is the closest thing to your business I've done. Testimonials plus one local ad, <b>20 bookings in 30 days.</b></p>
+          <p class="body fu d6" style="margin-top:14px">Your nurses and caregivers aren't actors. Neither was anyone in this.</p>
+        </div>
+        <div class="fu d5">
+          <div class="frame">
+            <iframe src="https://player.vimeo.com/video/1217771569?badge=0&amp;autopause=0&amp;player_id=0&amp;app_id=58479" title="Antonie Lewis portfolio reel" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" allowfullscreen></iframe>
+          </div>
+          <p class="cap">Portfolio reel &middot; 2:19</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <div class="meta">Where I'd start</div>
+    <h2 class="title">
+      <span class="line"><span class="line-inner">The first</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">90 days</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <ul class="rows">
+        <li class="fu d4"><b>Month one.</b> We start shooting "What's In The Bag" right away, since it needs no paperwork. While that's going up, we build the HIPAA consent process with your team and clean up the flagship accounts.</li>
+        <li class="fu d5"><b>Month two.</b> Three posts a week from the main account. Divisions riding along as collaborators. Patient stories start rolling. LinkedIn turns into your hospital channel.</li>
+        <li class="fu d6"><b>Month three.</b> I bring you the numbers on reach, sends, reviews and website traffic. Then we decide together what the next quarter looks like.</li>
+      </ul>
+      <p class="body fu d6" style="margin-top:clamp(14px,2.4vh,22px)">Anything with a patient in it runs on a <b>signed HIPAA marketing form,</b> not a photo release. In January a Delaware facility paid $182,000 for posting resident photos without one.</p>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide dark">
+    <div class="meta">Bonus &middot; beyond the assignment</div>
+    <h2 class="title two">
+      <span class="line"><span class="line-inner">Six divisions.</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">Six websites.</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <p class="insight fu d4">Same problem as your Instagram accounts. Six weak websites instead of one strong one.</p>
+      <p class="body fu d5" style="margin-top:16px">Google ranks you on the reputation a site builds up over time. Yours is split six ways, so none of it ever stacks up. There's also an <b>old unfinished squarespace site still floating around,</b> so Google isn't sure which one is really you.</p>
+      <p class="body fu d6" style="margin-top:14px"><b>Not today's conversation. Just something I'd want on the list.</b></p>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous slide">&larr; Back</button>
+  <span class="count" id="count">01 / 13</span>
+  <button id="next" aria-label="Next slide">Next &rarr;</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const countEl = document.getElementById('count');
+  const prog = document.getElementById('prog');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = 0, rafs = [], busy = 0;
+
+  // build progress ticks
+  slides.forEach(() => prog.appendChild(document.createElement('i')));
+  const ticks = Array.from(prog.children);
+
+  function countUp(el) {
+    const target = parseInt(el.dataset.count, 10);
+    const dur = parseInt(el.dataset.dur || '1050', 10);
+    const delay = parseInt(el.dataset.delay || '0', 10);
+    if (reduce) { el.textContent = target.toLocaleString(); return; }
+    el.textContent = '0';
+    const start = performance.now() + delay;
+    function tick(now) {
+      if (now < start) { rafs.push(requestAnimationFrame(tick)); return; }
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 4);
+      el.textContent = Math.round(target * eased).toLocaleString();
+      if (t < 1) rafs.push(requestAnimationFrame(tick));
+    }
+    rafs.push(requestAnimationFrame(tick));
+  }
+
+  function show(n, dir) {
+    const next = Math.max(0, Math.min(slides.length - 1, n));
+    if (next === i && slides[i].classList.contains('active')) return;
+    dir = dir || (next > i ? 1 : -1);
+    rafs.forEach(cancelAnimationFrame); rafs = [];
+
+    slides.forEach((s, idx) => {
+      if (idx === next) {
+        s.classList.toggle('back', dir < 0);
+        // force restart of all entrance animations
+        s.classList.remove('active');
+        void s.offsetWidth;
+        s.classList.add('active');
+        s.scrollTop = 0;
+      } else {
+        s.classList.remove('active');
+        s.classList.toggle('back', dir > 0);
+      }
+    });
+
+    i = next;
+    const active = slides[i];
+    active.querySelectorAll('[data-count]').forEach(countUp);
+
+    document.body.classList.toggle('slide-dark-chrome', active.classList.contains('dark'));
+    countEl.textContent = String(i + 1).padStart(2,'0') + ' / ' + String(slides.length).padStart(2,'0');
+    ticks.forEach((t, idx) => {
+      t.classList.toggle('on', idx <= i);
+      t.classList.toggle('cur', idx === i);
+    });
+  }
+
+  function go(delta) {
+    const now = performance.now();
+    if (now - busy < 160) return;   // debounce mash-clicking, keeps motion clean
+    busy = now;
+    show(i + delta, delta);
+  }
+
+  document.getElementById('next').addEventListener('click', () => go(1));
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') { e.preventDefault(); show(0, -1); }
+    if (e.key === 'End') { e.preventDefault(); show(slides.length - 1, 1); }
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen();
+    }
+  });
+  let tx = null;
+  document.addEventListener('touchstart', (e) => { tx = e.changedTouches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    tx = null;
+  }, { passive: true });
+
+  show(0, 1);
+</script>
+</body>
+</html>

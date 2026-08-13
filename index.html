@@ -129,8 +129,12 @@
     60%{opacity:1}
     100%{opacity:1;transform:none}
   }
-  .h2h .lab { font-weight:800; text-transform:uppercase; font-size:clamp(11px,1.35vw,16px);
-              letter-spacing:.04em; margin-top:12px; line-height:1.3; max-width:19ch; }
+  .h2h .unit { font-weight:900; text-transform:uppercase; font-size:clamp(13px,1.7vw,22px);
+               letter-spacing:.14em; margin-top:6px; line-height:1; }
+  .h2h .lab { font-weight:700; text-transform:none; font-size:clamp(12px,1.35vw,16.5px);
+              letter-spacing:0; margin-top:14px; line-height:1.3; max-width:19ch; color:var(--sub); }
+  .h2h .win .unit { color:var(--navy); }
+  .h2h .lose .unit { color:#A4A69F; }
   .h2h .win .big, .h2h .win .lab { color:var(--navy); }
   .h2h .lose .big, .h2h .lose .lab { color:#A4A69F; }
   .h2h .vs { font-weight:900; font-size:clamp(15px,1.7vw,22px); color:var(--sub);
@@ -289,12 +293,14 @@
       <div class="h2h">
         <div class="win fu d4">
           <div class="big"><span data-count="796" data-dur="1500" data-delay="420">0</span></div>
-          <div class="lab">Phone video of your team</div>
+          <div class="unit">Views</div>
+          <div class="lab">Phone video of your team at the coffee cart</div>
         </div>
         <div class="vs fu d5">vs</div>
         <div class="lose fu d5">
           <div class="big"><span data-count="58" data-dur="520" data-delay="540">0</span></div>
-          <div class="lab">The designed graphic</div>
+          <div class="unit">Views</div>
+          <div class="lab">The graphic your team designed for it</div>
         </div>
       </div>
     </div>
@@ -302,7 +308,7 @@
 
   <!-- 3 -->
   <section class="slide">
-    <div class="meta">The finding &middot; every reel on your flagship account</div>
+    <div class="meta">The finding &middot; every reel on your flagship account, by views</div>
     <h2 class="title">
       <span class="line"><span class="line-inner accent">Real faces win.</span></span>
     </h2>
@@ -540,7 +546,7 @@
       <div class="split">
         <div>
           <p class="insight fu d4">Most people freeze up on camera. My whole job is making sure they don't.</p>
-          <p class="body fu d5" style="margin-top:16px">It's vertical because that's where your families actually are. The <b>AIMS Sports Recovery</b> work in here is the closest thing to your business I've done. Testimonials plus one local ad, <b>20 bookings in 30 days.</b></p>
+          <p class="body fu d5" style="margin-top:16px">It's vertical because that's where your families actually are. I shoot local service businesses across Sacramento. <b>AIMS Sports Recovery</b> is one recent example, appointment based and health adjacent, so it lines up closest with yours. Testimonials plus one local ad, <b>20 bookings in 30 days.</b></p>
           <p class="body fu d6" style="margin-top:14px">Your nurses and caregivers aren't actors. Neither was anyone in this.</p>
         </div>
         <div class="fu d5">
@@ -572,7 +578,7 @@
   </section>
 
   <!-- 13 -->
-  <section class="slide dark">
+  <section class="slide">
     <div class="meta">Bonus &middot; beyond the assignment</div>
     <h2 class="title two">
       <span class="line"><span class="line-inner">Six divisions.</span></span>
@@ -581,8 +587,39 @@
     <hr class="rule fu d3">
     <div class="stage">
       <p class="insight fu d4">Same problem as your Instagram accounts. Six weak websites instead of one strong one.</p>
-      <p class="body fu d5" style="margin-top:16px">Google ranks you on the reputation a site builds up over time. Yours is split six ways, so none of it ever stacks up. There's also an <b>old unfinished squarespace site still floating around,</b> so Google isn't sure which one is really you.</p>
-      <p class="body fu d6" style="margin-top:14px"><b>Not today's conversation. Just something I'd want on the list.</b></p>
+      <p class="body fu d5" style="margin-top:16px">Google ranks you on the reputation a site builds up over time. Yours is split six ways, so none of it ever stacks up. There's also an <b>old half-built version of your site still live out there.</b> Google can find it, and it competes with your real one.</p>
+      <p class="body fu d6" style="margin-top:14px">Fix it and every blog post, every backlink and every review starts helping <b>all six divisions</b> rank instead of just one. <b>Not today's conversation. Just something I'd want on the list.</b></p>
+    </div>
+  </section>
+
+
+  <!-- 14 -->
+  <section class="slide dark">
+    <div class="meta">Where this goes</div>
+    <h2 class="title two">
+      <span class="line"><span class="line-inner">Give it</span></span>
+      <span class="line"><span class="line-inner accent" style="animation-delay:.1s">a year.</span></span>
+    </h2>
+    <hr class="rule fu d3">
+    <div class="stage">
+      <div class="cards">
+        <div class="card navy fu d4">
+          <div class="c-num">01</div>
+          <div class="c-head">Content that compounds</div>
+          <div class="c-body">One account instead of twelve. Every post builds on the last one instead of starting from zero. A library of patient stories still working for you in year three.</div>
+        </div>
+        <div class="card navy fu d5">
+          <div class="c-num">02</div>
+          <div class="c-head">Found instead of searched for</div>
+          <div class="c-body">One website earning its reputation instead of six splitting it. Reviews landing where families actually look. Showing up in all five counties you serve.</div>
+        </div>
+        <div class="card navy fu d6">
+          <div class="c-num">03</div>
+          <div class="c-head">Staff who stay</div>
+          <div class="c-body">People are proud to work somewhere they can see themselves in. The same videos that bring families in bring caregivers in, and keep the ones you already have.</div>
+        </div>
+      </div>
+      <p class="insight fu" style="margin-top:clamp(16px,2.9vh,28px);max-width:none;animation-delay:.82s">None of that happens in 90 days. <b style="color:var(--paper)">But 90 days is enough to prove it's working.</b></p>
     </div>
   </section>
 
@@ -590,7 +627,7 @@
 
 <div class="nav">
   <button id="prev" aria-label="Previous slide">&larr; Back</button>
-  <span class="count" id="count">01 / 13</span>
+  <span class="count" id="count">01 / 14</span>
   <button id="next" aria-label="Next slide">Next &rarr;</button>
 </div>
 
